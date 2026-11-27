@@ -130,7 +130,7 @@ const webhook = (reference) => {
 test('health, catalogue, maps and quotes', async () => {
   assert.equal((await api('GET', '/health')).status, 200);
   const catalogue = await api('GET', '/api/products');
-  assert.equal(catalogue.body.products.length, 3);
+  assert.equal(catalogue.body.products.length, 20);
   assert.equal(catalogue.body.products[0].id, 'sample-jollof');
   const search = await api('GET', '/api/maps/search?q=Test%20Road');
   assert.equal(search.body.results[0].lat, 5.04);
