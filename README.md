@@ -14,7 +14,7 @@ npm run db:migrate        # create the tables
 npm run dev               # http://localhost:4000/health
 ```
 
-The storefront catalogue is hard-coded in `src/catalog.js`; products are not stored in PostgreSQL. Edit that file to change product IDs, names, prices, or availability. Orders keep a snapshot of each purchased item for receipts and payment records.
+The storefront catalogue is hard-coded in `src/catalog.js`; products are not stored in PostgreSQL. Edit that file to change product IDs, names, prices, image URLs, or availability. `GET /api/products` returns each product's `imageUrl`. Orders keep a snapshot of each purchased item's name and price for receipts and payment records.
 
 Minimum `.env` values:
 
