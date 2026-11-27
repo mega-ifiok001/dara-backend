@@ -1,0 +1,176 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum OrderStatus {
+  PENDING_PAYMENT
+  PAID
+  PREPARING
+  READY
+  OUT_FOR_DELIVERY
+  DELIVERED
+  CANCELLED
+}
+
+enum PaymentStatus {
+  PENDING
+  SUCCESS
+  FAILED
+  // Money received but needs a human (wrong amount, duplicate, or cancelled order)
+  FLAGGED
+}
+
+enum DeliveryStatus {
+  UNASSIGNED
+  ASSIGNED
+  PICKED_UP
+  IN_TRANSIT
+  ARRIVED
+  DELIVERED
+  FAILED
+  CANCELLED
+}
+
+enum NotificationStatus {
+  PENDING
+  SENDING
+  SENT
+  FAILED
+}
+
+model Product {
+  id          String      @id @default(cuid())
+  name        String
+  description String?
+  priceKobo   Int
+  imageUrl    String?
+  available   Boolean     @default(true)
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+  items       OrderItem[]
+}
+
+model Order {
+  id              String      @id @default(cuid())
+  number          Int         @unique @default(autoincrement())
+  accessTokenHash String
+  status          OrderStatus @default(PENDING_PAYMENT)
+  customerName    String
+  customerEmail   String
+  customerPhone   String
+  address         String
+  addressNote     String?
+  lat             Float
+  lng             Float
+  distanceKm      Float
+  subtotalKobo    Int
+  deliveryFeeKobo Int
+  totalKobo       Int
+  paidAt          DateTime?
+  createdAt       DateTime    @default(now())
+  updatedAt       DateTime    @updatedAt
+  items           OrderItem[]
+  payments        Payment[]
+  delivery        Delivery?
+
+  @@index([status, createdAt])
+}
+
+model OrderItem {
+  id            String  @id @default(cuid())
+  orderId       String
+  productId     String
+  name          String
+  unitPriceKobo Int
+  quantity      Int
+  order         Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  product       Product @relation(fields: [productId], references: [id])
+
+  @@index([orderId])
+}
+
+model Payment {
+  id               String        @id @default(cuid())
+  orderId          String
+  reference        String        @unique
+  amountKobo       Int
+  status           PaymentStatus @default(PENDING)
+  authorizationUrl String?
+  accessCode       String?
+  channel          String?
+  note             String?
+  paidAt           DateTime?
+  createdAt        DateTime      @default(now())
+  updatedAt        DateTime      @updatedAt
+  order            Order         @relation(fields: [orderId], references: [id], onDelete: Cascade)
+
+  @@index([orderId])
+}
+
+model Rider {
+  id         String     @id @default(cuid())
+  name       String
+  phone      String     @unique
+  tokenHash  String     @unique
+  active     Boolean    @default(true)
+  lat        Float?
+  lng        Float?
+  lastSeenAt DateTime?
+  createdAt  DateTime   @default(now())
+  deliveries Delivery[]
+}
+
+model Delivery {
+  id           String          @id @default(cuid())
+  orderId      String          @unique
+  trackingCode String          @unique
+  status       DeliveryStatus  @default(UNASSIGNED)
+  deliveryCode String
+  codeAttempts Int             @default(0)
+  riderId      String?
+  assignedAt   DateTime?
+  pickedUpAt   DateTime?
+  deliveredAt  DateTime?
+  createdAt    DateTime        @default(now())
+  updatedAt    DateTime        @updatedAt
+  order        Order           @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  rider        Rider?          @relation(fields: [riderId], references: [id])
+  events       DeliveryEvent[]
+
+  @@index([riderId, status])
+}
+
+model DeliveryEvent {
+  id         String         @id @default(cuid())
+  deliveryId String
+  status     DeliveryStatus
+  note       String?
+  createdAt  DateTime       @default(now())
+  delivery   Delivery       @relation(fields: [deliveryId], references: [id], onDelete: Cascade)
+
+  @@index([deliveryId, createdAt])
+}
+
+// Notification outbox. channel: dashboard | email | telegram
+model Notification {
+  id            String             @id @default(cuid())
+  channel       String
+  type          String
+  recipient     String?
+  title         String
+  body          String
+  orderId       String?
+  status        NotificationStatus @default(PENDING)
+  attempts      Int                @default(0)
+  lastError     String?
+  nextAttemptAt DateTime           @default(now())
+  readAt        DateTime?
+  createdAt     DateTime           @default(now())
+
+  @@index([status, nextAttemptAt])
+  @@index([channel, createdAt])
+}
