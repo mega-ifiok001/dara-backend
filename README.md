@@ -11,9 +11,10 @@ cp .env.example .env      # then fill it in (see below)
 docker compose up -d      # local PostgreSQL, or paste a Neon/Supabase DATABASE_URL
 npm install
 npm run db:migrate        # create the tables
-npm run db:seed           # optional sample products
 npm run dev               # http://localhost:4000/health
 ```
+
+The storefront catalogue is hard-coded in `src/catalog.js`; products are not stored in PostgreSQL. Edit that file to change product IDs, names, prices, or availability. Orders keep a snapshot of each purchased item for receipts and payment records.
 
 Minimum `.env` values:
 
@@ -65,8 +66,6 @@ Keep this key on a server or a private staff tool. Never ship it in your public 
 
 | Method | Path |
 |---|---|
-| GET, POST | `/api/admin/products` |
-| PATCH | `/api/admin/products/:id` |
 | GET | `/api/admin/orders?status=&page=` |
 | GET | `/api/admin/orders/:id` |
 | PATCH | `/api/admin/orders/:id/status` (`PREPARING`, `READY`, `DELIVERED`, `CANCELLED`) |

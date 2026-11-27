@@ -6,6 +6,7 @@ import { safeEqual, sha256, randomToken } from '../lib/crypto.js';
 import { badRequest, notFound, unauthorized } from '../lib/errors.js';
 import { sse } from '../lib/events.js';
 import { latitude, longitude, parse, phone } from '../lib/validate.js';
+import { products as catalogProducts, productsForIds } from '../catalog.js';
 import { findByTrackingCode, trackingView } from '../services/delivery.js';
 import * as maps from '../services/maps.js';
 import { announce, naira, notifyMerchant } from '../services/notifications.js';
@@ -26,12 +27,7 @@ const limit = (max) =>
 // ---------- Catalogue ----------
 
 publicRouter.get('/products', async (_req, res) => {
-  res.json({
-    products: await prisma.product.findMany({
-      where: { available: true },
-      orderBy: { name: 'asc' },
-    }),
-  });
+  res.json({ products: catalogProducts });
 });
 
 // ---------- Maps ----------
@@ -111,14 +107,12 @@ publicRouter.post('/orders', limit(15), async (req, res) => {
   for (const { productId, quantity } of body.items) {
     quantities.set(productId, (quantities.get(productId) ?? 0) + quantity);
   }
-  const products = await prisma.product.findMany({
-    where: { id: { in: [...quantities.keys()] }, available: true },
-  });
+  const products = productsForIds([...quantities.keys()]);
   if (products.length !== quantities.size) {
     throw badRequest('One or more products are unavailable');
   }
 
-  // Prices always come from the database, never from the client.
+  // Prices come from the hard-coded catalogue, never from the client or database.
   const items = products.map((p) => ({
     productId: p.id,
     name: p.name,

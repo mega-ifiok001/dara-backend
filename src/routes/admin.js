@@ -37,30 +37,6 @@ const page = z.object({
 });
 const paging = ({ page: n, pageSize }) => ({ skip: (n - 1) * pageSize, take: pageSize });
 
-// ---------- Products ----------
-
-const product = z.object({
-  name: z.string().trim().min(1).max(150),
-  description: z.string().max(1000).nullable().optional(),
-  priceKobo: z.number().int().min(100).max(1_000_000_000),
-  imageUrl: z.url().nullable().optional(),
-  available: z.boolean().optional(),
-});
-
-adminRouter.get('/products', async (_req, res) => {
-  res.json({ products: await prisma.product.findMany({ orderBy: { name: 'asc' } }) });
-});
-
-adminRouter.post('/products', async (req, res) => {
-  const data = parse(product, req.body);
-  res.status(201).json({ product: await prisma.product.create({ data }) });
-});
-
-adminRouter.patch('/products/:id', async (req, res) => {
-  const data = parse(product.partial(), req.body);
-  res.json({ product: await prisma.product.update({ where: { id: req.params.id }, data }) });
-});
-
 // ---------- Orders ----------
 
 const orderInclude = {

@@ -70,9 +70,8 @@ before(async () => {
   ({ closeStreams } = await import('../src/lib/events.js'));
   const { createApp } = await import('../src/app.js');
   await prisma.$executeRawUnsafe(
-    'TRUNCATE "Notification","DeliveryEvent","Delivery","Payment","OrderItem","Order","Rider","Product" RESTART IDENTITY CASCADE',
+    'TRUNCATE "Notification","DeliveryEvent","Delivery","Payment","OrderItem","Order","Rider" RESTART IDENTITY CASCADE',
   );
-  await prisma.product.create({ data: { id: 'rice', name: 'Rice', priceKobo: 250000 } });
   server = createApp().listen(0);
   base = `http://127.0.0.1:${server.address().port}`;
 });
@@ -101,7 +100,7 @@ const hmac = (key, data) => crypto.createHmac('sha512', key).update(data).digest
 const newOrder = (extra = {}) => ({
   customer: { name: 'Ada Obi', email: 'ada@example.com', phone: '+2348012345678' },
   delivery: { address: '1 Test Road, Uyo', lat: 5.05, lng: 7.93 },
-  items: [{ productId: 'rice', quantity: 2 }],
+  items: [{ productId: 'sample-jollof', quantity: 2 }],
   ...extra,
 });
 
@@ -130,7 +129,9 @@ const webhook = (reference) => {
 
 test('health, catalogue, maps and quotes', async () => {
   assert.equal((await api('GET', '/health')).status, 200);
-  assert.equal((await api('GET', '/api/products')).body.products.length, 1);
+  const catalogue = await api('GET', '/api/products');
+  assert.equal(catalogue.body.products.length, 3);
+  assert.equal(catalogue.body.products[0].id, 'sample-jollof');
   const search = await api('GET', '/api/maps/search?q=Test%20Road');
   assert.equal(search.body.results[0].lat, 5.04);
   assert.equal((await api('GET', '/api/maps/autocomplete?q=Test')).status, 501);
@@ -146,9 +147,9 @@ test('validation and server-side pricing', async () => {
   });
   assert.equal(bad.status, 400);
   const order = await api('POST', '/api/orders', {
-    body: newOrder({ totalKobo: 1, items: [{ productId: 'rice', quantity: 2, unitPriceKobo: 1 }] }),
+    body: newOrder({ totalKobo: 1, items: [{ productId: 'sample-jollof', quantity: 2, unitPriceKobo: 1 }] }),
   });
-  assert.equal(order.body.order.subtotalKobo, 500000);
+  assert.equal(order.body.order.subtotalKobo, 700000);
   assert.equal(order.body.order.accessTokenHash, undefined);
   const id = order.body.order.id;
   assert.equal((await api('GET', `/api/orders/${id}`)).status, 401);
