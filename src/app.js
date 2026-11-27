@@ -5,7 +5,6 @@ import pinoHttp from 'pino-http';
 import { config } from './config.js';
 import { prisma } from './db.js';
 import { logger } from './lib/logger.js';
-import { adminRouter } from './routes/admin.js';
 import { publicRouter } from './routes/public.js';
 import { riderRouter } from './routes/rider.js';
 import { webhookRouter } from './routes/webhooks.js';
@@ -38,7 +37,6 @@ export function createApp() {
 
   app.use('/api/webhooks', webhookRouter);
   app.use(express.json({ limit: '100kb' }));
-  app.use('/api/admin', adminRouter);
   app.use('/api/rider', riderRouter);
   app.use('/api', publicRouter);
 

@@ -16,6 +16,8 @@ npm run dev               # http://localhost:4000/health
 
 The storefront catalogue is hard-coded in `src/catalog.js`; products are not stored in PostgreSQL. Edit that file to change product IDs, names, prices, image URLs, or availability. `GET /api/products` returns each product's `imageUrl`. Orders keep a snapshot of each purchased item's name and price for receipts and payment records.
 
+This is a public test API: customer order lookup/payment routes and rider routes do not require tokens. The Paystack webhook accepts unsigned payloads for testing, but payment verification still checks with Paystack before marking an order paid. The admin API is disabled. Do not use this configuration for a live store.
+
 Minimum `.env` values:
 
 | Variable | Value |
@@ -53,34 +55,14 @@ Money is always in **kobo** (NGN 1 = 100 kobo).
 | GET | `/api/maps/reverse?lat=&lng=` | Coordinates to address (map pin) |
 | POST | `/api/maps/delivery-quote` | `{lat, lng}` |
 | POST | `/api/orders` | See example |
-| GET | `/api/orders/:id` | Header `x-order-token` |
-| POST | `/api/orders/:id/pay` | Header `x-order-token` |
+| GET | `/api/orders/:id` | Public test route |
+| POST | `/api/orders/:id/pay` | Public test route |
 | GET | `/api/payments/verify/:reference` | Confirms with Paystack |
-| POST | `/api/webhooks/paystack` | Called by Paystack |
+| POST | `/api/webhooks/paystack` | Public test webhook; payment is still verified with Paystack |
 | GET | `/api/tracking/:code` | Status, rider, distance, ETA, timeline |
 | GET | `/api/tracking/:code/stream` | Live updates (Server-Sent Events, event `tracking`) |
 
-### Store (header `x-api-key: ADMIN_API_KEY`)
-
-Keep this key on a server or a private staff tool. Never ship it in your public website.
-
-| Method | Path |
-|---|---|
-| GET | `/api/admin/orders?status=&page=` |
-| GET | `/api/admin/orders/:id` |
-| PATCH | `/api/admin/orders/:id/status` (`PREPARING`, `READY`, `DELIVERED`, `CANCELLED`) |
-| GET, POST | `/api/admin/riders` (POST returns the rider token once) |
-| PATCH | `/api/admin/riders/:id` |
-| POST | `/api/admin/riders/:id/reset-token` |
-| GET | `/api/admin/deliveries?status=` |
-| POST | `/api/admin/deliveries/:id/assign` (`{riderId}`) |
-| GET | `/api/admin/notifications?unread=true` |
-| POST | `/api/admin/notifications/read` (`{ids?}`) |
-| GET | `/api/admin/notifications/failed` |
-| POST | `/api/admin/stream-ticket` |
-| GET | `/api/admin/stream?ticket=` (events `notification`, `delivery`) |
-
-### Rider (header `Authorization: Bearer <rider token>`)
+### Rider (public test routes)
 
 | Method | Path |
 |---|---|

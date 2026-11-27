@@ -1,8 +1,7 @@
 import express, { Router } from 'express';
-import { HttpError, unauthorized } from '../lib/errors.js';
+import { HttpError } from '../lib/errors.js';
 import { logger } from '../lib/logger.js';
 import { settlePayment } from '../services/payments.js';
-import { isValidWebhook } from '../services/paystack.js';
 
 export const webhookRouter = Router();
 
@@ -11,8 +10,6 @@ webhookRouter.post(
   '/paystack',
   express.raw({ type: '*/*', limit: '1mb' }),
   async (req, res) => {
-    if (!isValidWebhook(req.body, req.headers)) throw unauthorized('Invalid signature');
-
     let payload;
     try {
       payload = JSON.parse(req.body.toString('utf8'));

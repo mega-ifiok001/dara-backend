@@ -2,8 +2,8 @@ import { Router } from 'express';
 import rateLimit from 'express-rate-limit';
 import { z } from 'zod';
 import { prisma } from '../db.js';
-import { safeEqual, sha256, randomToken } from '../lib/crypto.js';
-import { badRequest, notFound, unauthorized } from '../lib/errors.js';
+import { sha256, randomToken } from '../lib/crypto.js';
+import { badRequest, notFound } from '../lib/errors.js';
 import { sse } from '../lib/events.js';
 import { latitude, longitude, parse, phone } from '../lib/validate.js';
 import { products as catalogProducts, productsForIds } from '../catalog.js';
@@ -168,10 +168,7 @@ async function authorizedOrder(req) {
     where: { id: req.params.id },
     include: { items: true, payments: { orderBy: { createdAt: 'desc' } }, delivery: true },
   });
-  const token = req.get('x-order-token');
-  if (!order || !token || !safeEqual(sha256(token), order.accessTokenHash)) {
-    throw unauthorized('Invalid order or access token');
-  }
+  if (!order) throw notFound('Order not found');
   return order;
 }
 

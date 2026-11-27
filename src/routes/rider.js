@@ -1,12 +1,25 @@
 import { Router } from 'express';
 import { z } from 'zod';
 import { prisma } from '../db.js';
-import { requireRider } from '../lib/auth.js';
 import { latitude, longitude, parse } from '../lib/validate.js';
 import { ACTIVE, updateRiderLocation, updateStatus } from '../services/delivery.js';
 
 export const riderRouter = Router();
-riderRouter.use(requireRider);
+
+// This is a public test service. Use one dedicated test rider identity so rider
+// routes can be exercised without exposing or selecting a real rider account.
+riderRouter.use(async (req, _res, next) => {
+  req.rider = await prisma.rider.upsert({
+    where: { phone: 'PUBLIC-TEST-RIDER' },
+    create: {
+      name: 'Public Test Rider',
+      phone: 'PUBLIC-TEST-RIDER',
+      tokenHash: 'public-test-rider-token-hash',
+    },
+    update: { active: true },
+  });
+  next();
+});
 
 // Riders never receive the delivery code: the customer has to give it to them.
 const view = ({ id, status, trackingCode, order }) => ({
