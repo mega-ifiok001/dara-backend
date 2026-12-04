@@ -6,7 +6,7 @@ export const products = Object.freeze([
     name: 'Nigerian Jollof Rice & Chicken',
     priceKobo: 350000,
     imageUrl:
-      'https://images.unsplash.com/photo-1664992960082-0ea299a9c53e?auto=format&fit=crop&w=900&q=80',
+      'https://images.squarespace-cdn.com/content/v1/60087da137ab9c7d931e35aa/1611169244876-9GMI5H3YDB23PBRMVMN8/JOLLOF%2BRICE.JPG?format=1000w',
     available: true,
   }),
   Object.freeze({
@@ -14,7 +14,7 @@ export const products = Object.freeze([
     name: 'Afang Soup with Fufu',
     priceKobo: 400000,
     imageUrl:
-      'https://images.unsplash.com/photo-1665332561290-cc6757172890?auto=format&fit=crop&w=900&q=80',
+      'https://bestnigerianfoodinkigali.com/cdn/shop/products/Afangsoup_1024x.jpg?v=1628784514',
     available: true,
   }),
   Object.freeze({
@@ -38,7 +38,7 @@ export const products = Object.freeze([
     name: 'Egusi Soup with Pounded Yam',
     priceKobo: 420000,
     imageUrl:
-      'https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=900&q=80',
+      'https://static.wixstatic.com/media/c0905d_30d5d84737134959860843b446b3a8f7~mv2.jpeg/v1/fill/w_980,h_980,al_c,q_85/c0905d_30d5d84737134959860843b446b3a8f7~mv2.jpeg',
     available: true,
   }),
   Object.freeze({
@@ -54,7 +54,7 @@ export const products = Object.freeze([
     name: 'Okra Soup with Eba',
     priceKobo: 350000,
     imageUrl:
-      'https://images.unsplash.com/photo-1665332561290-cc6757172890?auto=format&fit=crop&w=900&q=80',
+      'https://clipart-library.com/2023/Attachment-1-30-1.jpg',
     available: true,
   }),
   Object.freeze({
@@ -78,7 +78,7 @@ export const products = Object.freeze([
     name: 'Nigerian Goat Meat Pepper Soup',
     priceKobo: 300000,
     imageUrl:
-      'https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=900&q=80',
+      'https://cheflolaskitchen.com/wp-content/uploads/2018/05/nigerian-goat-meat-pepper-soup-3-500x450.jpg',
     available: true,
   }),
   Object.freeze({
@@ -94,7 +94,7 @@ export const products = Object.freeze([
     name: 'Northern Beef Suya',
     priceKobo: 250000,
     imageUrl:
-      'https://images.unsplash.com/photo-1529042410759-befb1204b468?auto=format&fit=crop&w=900&q=80',
+      'https://dynamic-media-cdn.tripadvisor.com/media/photo-o/1d/21/82/62/suya-with-grilled-tilapia.jpg?h=900&s=1&w=900',
     available: true,
   }),
   Object.freeze({
@@ -102,7 +102,7 @@ export const products = Object.freeze([
     name: 'Pepper-Grilled Tilapia',
     priceKobo: 600000,
     imageUrl:
-      'https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=900&q=80',
+      'https://i0.wp.com/www.afrolems.com/wp-content/uploads/2017/02/Barbecue-fish.jpg?ssl=1',
     available: true,
   }),
   Object.freeze({
@@ -118,7 +118,7 @@ export const products = Object.freeze([
     name: 'Ewa Agoyin with Fried Plantain',
     priceKobo: 220000,
     imageUrl:
-      'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=900&q=80',
+      'https://img-global.cpcdn.com/recipes/a6f1cf8c9556ff3a/680x781cq80/ewa-agoyin-and-plantain-recipe-main-photo.jpg',
     available: true,
   }),
   Object.freeze({
@@ -126,7 +126,7 @@ export const products = Object.freeze([
     name: 'Steamed Moi Moi',
     priceKobo: 90000,
     imageUrl:
-      'https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=900&q=80',
+      'https://static.wixstatic.com/media/8c17b5_69c352a7f26e458c96229e661ae7bfbc~mv2.jpg',
     available: true,
   }),
   Object.freeze({
@@ -134,7 +134,7 @@ export const products = Object.freeze([
     name: 'Puff Puff (6 pieces)',
     priceKobo: 80000,
     imageUrl:
-      'https://images.unsplash.com/photo-1608198093002-ad4e005484df?auto=format&fit=crop&w=900&q=80',
+      'https://image.api.sportal365.com/process/smp-images-production/pulse.ng/25072024/270c7f30-02bf-4494-81bc-206661fafc8e',
     available: true,
   }),
   Object.freeze({
@@ -142,7 +142,7 @@ export const products = Object.freeze([
     name: 'Nigerian Meat Pie',
     priceKobo: 80000,
     imageUrl:
-      'https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=900&q=80',
+      'https://www.nigerianfoodtv.com/wp-content/uploads/2023/09/Nigerian-meat-pie-Homemade-meat-pie-Meat-pie-recipe.jpg',
     available: true,
   }),
   Object.freeze({
