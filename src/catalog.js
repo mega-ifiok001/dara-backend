@@ -22,7 +22,7 @@ export const products = Object.freeze([
     name: 'Chilled Zobo Drink',
     priceKobo: 50000,
     imageUrl:
-      'https://images.unsplash.com/photo-1622990628493-249cca6603e9?auto=format&fit=crop&w=900&q=80',
+      'https://proveg.org/ng/wp-content/uploads/sites/4/2024/04/Zobo-drink-scaled-e1696244205636-500x500.jpg',
     available: true,
   }),
   Object.freeze({
@@ -30,7 +30,7 @@ export const products = Object.freeze([
     name: 'Nigerian Fried Rice & Chicken',
     priceKobo: 350000,
     imageUrl:
-      'https://images.unsplash.com/photo-1603133872878-684f208fb84b?auto=format&fit=crop&w=900&q=80',
+      'https://glovo.dhmedia.io/image/global-menu-service/GV_KE/vendor/847062/PRODUCT/4ba66c0a-5181-43a8-834d-a6e13e1ae3f9.jpg',
     available: true,
   }),
   Object.freeze({
@@ -46,7 +46,7 @@ export const products = Object.freeze([
     name: 'Ogbono Soup with Eba',
     priceKobo: 380000,
     imageUrl:
-      'https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=900&q=80',
+      'https://africanfolder.com/wp-content/uploads/2024/10/Ogbono-Soup-and-Swallow.jpg',
     available: true,
   }),
   Object.freeze({
@@ -62,7 +62,7 @@ export const products = Object.freeze([
     name: 'Efo Riro with Amala',
     priceKobo: 380000,
     imageUrl:
-      'https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=900&q=80',
+      'https://snackriteca.com/cdn/shop/files/ScreenShot2025-03-17at10.49.53AM.png?v=1742223374',
     available: true,
   }),
   Object.freeze({
@@ -70,7 +70,7 @@ export const products = Object.freeze([
     name: 'Oha Soup with Fufu',
     priceKobo: 420000,
     imageUrl:
-      'https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=900&q=80',
+      'https://img-global.cpcdn.com/recipes/1c9168e245b17a8c/1200x630cq80/photo.jpg',
     available: true,
   }),
   Object.freeze({
@@ -86,7 +86,7 @@ export const products = Object.freeze([
     name: 'Suya-Spiced Grilled Chicken',
     priceKobo: 250000,
     imageUrl:
-      'https://images.unsplash.com/photo-1532550907401-a500c9a57435?auto=format&fit=crop&w=900&q=80',
+      'https://www.skipthedishes.com/_next/image?q=75&url=https%3A%2F%2Fmenu-images-static.skipthedishes.com%2Fimages%2Fresized%2Fitem-b11d5ef57ec87c8fa978.jpeg&w=1200',
     available: true,
   }),
   Object.freeze({
@@ -94,7 +94,7 @@ export const products = Object.freeze([
     name: 'Northern Beef Suya',
     priceKobo: 250000,
     imageUrl:
-      'https://dynamic-media-cdn.tripadvisor.com/media/photo-o/1d/21/82/62/suya-with-grilled-tilapia.jpg?h=900&s=1&w=900',
+      'https://www.chilipeppermadness.com/wp-content/uploads/2025/09/Suya-Recipe3.jpg',
     available: true,
   }),
   Object.freeze({
@@ -110,7 +110,7 @@ export const products = Object.freeze([
     name: 'Asaro (Yam Porridge)',
     priceKobo: 250000,
     imageUrl:
-      'https://images.unsplash.com/photo-1476224203421-9ac39bcb3327?auto=format&fit=crop&w=900&q=80',
+      'https://www.tasteatlas.com/images/dishes/cc57c21fc36c476a8d78005274808600.jpg',
     available: true,
   }),
   Object.freeze({
@@ -150,7 +150,7 @@ export const products = Object.freeze([
     name: 'Crunchy Chin Chin',
     priceKobo: 50000,
     imageUrl:
-      'https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=900&q=80',
+      'https://cdn.shopify.com/s/files/1/0521/2415/6104/articles/Chin_Chin.jpg?v=1639595235',
     available: true,
   }),
   Object.freeze({
@@ -158,7 +158,7 @@ export const products = Object.freeze([
     name: 'Classic Chapman',
     priceKobo: 80000,
     imageUrl:
-      'https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&fit=crop&w=900&q=80',
+      'https://i.pinimg.com/736x/81/a4/cc/81a4cc8d14614b2e699ee3896cc59c23.jpg',
     available: true,
   }),
 ]);
