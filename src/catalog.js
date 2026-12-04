@@ -14,7 +14,7 @@ export const products = Object.freeze([
     name: 'Afang Soup with Fufu',
     priceKobo: 400000,
     imageUrl:
-      'https://bestnigerianfoodinkigali.com/cdn/shop/products/Afangsoup_1024x.jpg?v=1628784514',
+      'https://thecookbook.ai/_next/image?q=75&url=https%3A%2F%2Ffirebasestorage.googleapis.com%2Fv0%2Fb%2Fthecookbook-85dfa.firebasestorage.app%2Fo%2Frecipes%252FyvGUrqjnHS45x4c59nAn%252Fuser-uploaded-1774775479629.webp%3Falt%3Dmedia%26token%3D7bf962b1-4d75-4f49-a1c9-12a1d35c5470&w=1920',
     available: true,
   }),
   Object.freeze({
@@ -62,7 +62,7 @@ export const products = Object.freeze([
     name: 'Efo Riro with Amala',
     priceKobo: 380000,
     imageUrl:
-      'https://snackriteca.com/cdn/shop/files/ScreenShot2025-03-17at10.49.53AM.png?v=1742223374',
+      'https://d2s742iet3d3t1.cloudfront.net/menu_service/restaurants/553231ee-0e1a-4277-b5ce-7bc9f9e46c23/MenuItem/3f300113-1352-4eff-879c-9258ecd0d905.jpg?size=medium',
     available: true,
   }),
   Object.freeze({
@@ -86,7 +86,7 @@ export const products = Object.freeze([
     name: 'Suya-Spiced Grilled Chicken',
     priceKobo: 250000,
     imageUrl:
-      'https://www.skipthedishes.com/_next/image?q=75&url=https%3A%2F%2Fmenu-images-static.skipthedishes.com%2Fimages%2Fresized%2Fitem-b11d5ef57ec87c8fa978.jpeg&w=1200',
+      'https://craftysuya.com/page-images/chicken-suya-whole-hen.png',
     available: true,
   }),
   Object.freeze({
@@ -142,7 +142,7 @@ export const products = Object.freeze([
     name: 'Nigerian Meat Pie',
     priceKobo: 80000,
     imageUrl:
-      'https://www.nigerianfoodtv.com/wp-content/uploads/2023/09/Nigerian-meat-pie-Homemade-meat-pie-Meat-pie-recipe.jpg',
+      'https://snapcalorie-webflow-website.s3.us-east-2.amazonaws.com/media/food_pics_v2/medium/nigerian_meat_pie.jpg',
     available: true,
   }),
   Object.freeze({
